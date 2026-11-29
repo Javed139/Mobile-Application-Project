@@ -6,16 +6,15 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// Firestore stores the icon key, not IconData.
 const Map<String, IconData> categoryIcons = {
   'backpack': Icons.backpack_rounded,
-  'shoes': Icons.directions_walk_rounded,
-  'clothes': Icons.checkroom_rounded,
-  'watch': Icons.watch_rounded,
-  'headphones': Icons.headphones_rounded,
-  'beauty': Icons.spa_rounded,
-  'chair': Icons.chair_rounded,
-  'sports': Icons.sports_soccer_rounded,
-  'toys': Icons.toys_rounded,
-  'book': Icons.menu_book_rounded,
-  'kitchen': Icons.kitchen_rounded,
+  'child': Icons.child_care_rounded,
+  'school': Icons.school_rounded,
+  'college': Icons.local_library_rounded,
+  'office': Icons.business_center_rounded,
+  'bottle': Icons.water_drop_rounded,
+  'lunch': Icons.lunch_dining_rounded,
+  'handbag': Icons.shopping_bag_rounded,
+  'travel': Icons.luggage_rounded,
+  'pouch': Icons.edit_rounded,
 };
 
 // --------------------------------------------------

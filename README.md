@@ -1,5 +1,7 @@
 # Verra: AI-powered e-commerce app (Flutter, Material 3)
 
+Catalogue (per FYP proposal): children's school bags, teenage school bags, college bags, office bags, backpacks, water bottles, lunch boxes, ladies' handbags, travel bags, stationery pouches (30 products). Search understands English and Roman Urdu. On first launch after this update the app replaces the old Firestore demo catalogue automatically (it detects the old 'shoes' category).
+
 ## Run it
 This archive contains `lib/`, `pubspec.yaml` and docs. Generate the Android scaffolding once, then run:
 

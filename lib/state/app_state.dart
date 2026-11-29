@@ -780,44 +780,42 @@ class AppState extends ChangeNotifier {
 
   Future<void> seedDemoData() async {
     try {
-      // Check Firestore directly, not the local lists.
-      final productsSnapshot =
-      await _db.collection('products').limit(1).get();
+      final productsSnapshot = await _db.collection('products').limit(1).get();
+      final categoriesSnapshot = await _db.collection('categories').limit(1).get();
+      final empty = productsSnapshot.docs.isEmpty && categoriesSnapshot.docs.isEmpty;
 
-      final categoriesSnapshot =
-      await _db.collection('categories').limit(1).get();
-
-      // Only seed when BOTH collections are empty.
-      if (productsSnapshot.docs.isNotEmpty ||
-          categoriesSnapshot.docs.isNotEmpty) {
-        debugPrint('Demo data already exists.');
-        return;
+      if (!empty) {
+        // The old demo catalogue (shoes, clothes, electronics...) has a 'shoes' category.
+        // If it is still there, replace it with the bag catalogue from the proposal.
+        final legacy = await _db.collection('categories').doc('shoes').get();
+        if (!legacy.exists) {
+          debugPrint('Catalogue already exists.');
+          return;
+        }
+        final oldCats = await _db.collection('categories').get();
+        final oldProds = await _db.collection('products').get();
+        final cleanup = _db.batch();
+        for (final d in oldCats.docs) {
+          cleanup.delete(d.reference);
+        }
+        for (final d in oldProds.docs) {
+          cleanup.delete(d.reference);
+        }
+        await cleanup.commit();
       }
 
       final batch = _db.batch();
 
-      // Add demo categories.
       for (final category in MockData.categories()) {
-        batch.set(
-          _db.collection('categories').doc(category.id),
-          category.toMap(),
-        );
+        batch.set(_db.collection('categories').doc(category.id), category.toMap());
       }
-
-      // Add demo products.
       for (final product in MockData.products()) {
-        batch.set(
-          _db.collection('products').doc(product.id),
-          product.toMap(),
-        );
+        batch.set(_db.collection('products').doc(product.id), product.toMap());
       }
 
-      // Upload demo data to Firestore.
       await batch.commit();
 
-      debugPrint(
-        'Demo products and categories uploaded successfully.',
-      );
+      debugPrint('Bag catalogue uploaded successfully.');
     } catch (error) {
       debugPrint('Demo data seeding error: $error');
     }

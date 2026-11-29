@@ -1,7 +1,7 @@
 # Verra: UI/UX design
 
 ## Concept
-Verra is a multi-category store where you can describe what you want ("a black backpack under 5000 rupees"), say it aloud, or inspect it in 3D. The design stays quiet so products carry the colour.
+Verra is a bags and everyday-products store where you can describe what you want ("mujhe cartoon wala bag chahiye" or "a black backpack under 5000 rupees"), say it aloud, or inspect it in 3D. The design stays quiet so products carry the colour.
 
 ## Tokens
 | Role | Light | Dark |

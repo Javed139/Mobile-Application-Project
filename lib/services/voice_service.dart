@@ -7,9 +7,9 @@ abstract class VoiceService {
 
 class MockVoiceService implements VoiceService {
   static const _samples = [
-    'show me a black backpack under 5000 rupees',
-    'white sneakers for running',
-    'wireless headphones under 20000',
+    'mujhe cartoon wala bag chahiye',
+    'I need a backpack for university with space for my laptop',
+    'black office bag under 8000',
   ];
   static int _i = 0;
 

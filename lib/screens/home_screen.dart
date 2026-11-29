@@ -129,8 +129,8 @@ class _BannersState extends State<_Banners> {
   final _ctrl = PageController(viewportFraction: 0.92);
   int _i = 0;
   static const _data = [
-    ('Season sale', 'Up to 30% off\nselected sneakers', Icons.snowshoeing_rounded, Color(0xFF151515)),
-    ('New in electronics', 'Noise cancelling,\nall day battery', Icons.headphones_rounded, Color(0xFF3A3A3F)),
+    ('Back to school', 'Up to 30% off\nkids & teen school bags', Icons.backpack_rounded, Color(0xFF151515)),
+    ('Lunch & hydration', 'Lunch boxes and\nwater bottles', Icons.lunch_dining_rounded, Color(0xFF3A3A3F)),
     ('Free delivery', 'On every order\nover Rs 10,000', Icons.local_shipping_rounded, Color(0xFF8A4B2D)),
   ];
 

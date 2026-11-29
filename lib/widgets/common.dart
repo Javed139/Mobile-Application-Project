@@ -6,8 +6,8 @@ import '../core/utils.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 
-/// Renders a product image from a URL / local file, or a styled placeholder
-/// tinted with the category colour when no image has been uploaded.
+/// Renders a product image from a URL, bundled asset or local file, or a styled
+/// placeholder tinted with the category colour when none is available.
 class ProductImage extends StatelessWidget {
   final Product product;
   final int index;
@@ -18,16 +18,42 @@ class ProductImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final cat = context.watch<AppState>().categoryById(product.categoryId);
     final tint = cat?.color ?? AppColors.cobalt;
+    final placeholder = _placeholder(tint, cat?.icon);
+
+    // 1. Image saved on the product (URL, asset path, or local file)
     if (product.images.isNotEmpty) {
       final src = product.images[index % product.images.length];
-      final img = src.startsWith('http')
-          ? Image.network(src, fit: fit, width: double.infinity, height: double.infinity,
-              errorBuilder: (_, __, ___) => _placeholder(tint, cat?.icon))
-          : Image.file(File(src), fit: fit, width: double.infinity, height: double.infinity,
-              errorBuilder: (_, __, ___) => _placeholder(tint, cat?.icon));
-      return img;
+      if (src.startsWith('http')) {
+        return Image.network(src, fit: fit, width: double.infinity, height: double.infinity,
+            errorBuilder: (_, __, ___) => placeholder);
+      }
+      if (src.startsWith('assets/')) {
+        return Image.asset(src, fit: fit, width: double.infinity, height: double.infinity,
+            errorBuilder: (_, __, ___) => placeholder);
+      }
+      return Image.file(File(src), fit: fit, width: double.infinity, height: double.infinity,
+          errorBuilder: (_, __, ___) => placeholder);
     }
-    return _placeholder(tint, cat?.icon);
+
+    // 2. No image saved: use assets/images/products/<productId>.<ext>
+    //    (p1.jpeg, p2.jpeg ... also .jpg / .png / .webp)
+    final base = 'assets/images/products/${product.id}';
+    final paths = index == 0
+        ? ['$base.jpeg', '$base.jpg', '$base.png', '$base.webp']
+        : ['${base}_${index + 1}.jpeg', '${base}_${index + 1}.jpg', '${base}_${index + 1}.png'];
+    return _assetChain(paths, placeholder);
+  }
+
+  /// Tries each path in order and shows [fallback] if none exists.
+  Widget _assetChain(List<String> paths, Widget fallback) {
+    if (paths.isEmpty) return fallback;
+    return Image.asset(
+      paths.first,
+      fit: fit,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (_, __, ___) => _assetChain(paths.sublist(1), fallback),
+    );
   }
 
   Widget _placeholder(Color tint, IconData? icon) {
